@@ -38,14 +38,16 @@ c1, c2, c3 = st.columns(3)
 
 c1.metric("Total Students", len(df))
 
+avg_percentage = df["Percentage"].mean() if not df.empty else 0
+
 c2.metric(
     "Average Percentage",
     f"{df['Percentage'].mean():.2f}%"
 )
 
-topper = df.loc[df["Total"].idxmax()]
-
-c3.metric("Topper", topper["Name"])
+if not df.empty:topper =    df.loc[df["Total"].idxmax()]
+    c3.metric    ("Topper",topper["Name']
+else:c3.metric    ("Topper","N/A")
 
 st.divider()
 
